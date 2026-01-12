@@ -59,15 +59,18 @@ Examples:
 }
 
 var polecatAddCmd = &cobra.Command{
-	Use:   "add <rig> <name>",
-	Short: "Add a new polecat to a rig",
-	Long: `Add a new polecat to a rig.
+	Use:        "add <rig> <name>",
+	Short:      "[DEPRECATED] Add a new polecat to a rig",
+	Deprecated: "Use 'gt polecat identity add' instead. This command will be removed in v1.0.",
+	Long: `DEPRECATED: Use 'gt polecat identity add' instead.
+
+Add a new polecat to a rig.
 
 Creates a polecat directory, clones the rig repo, creates a work branch,
 and initializes state.
 
 Example:
-  gt polecat add greenplace Toast`,
+  gt polecat identity add greenplace Toast`,
 	Args: cobra.ExactArgs(2),
 	RunE: runPolecatAdd,
 }
